@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Lee</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background-color: #ffe6e6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  position: relative;
+}
+
+h1 {
+  color: #b3005e;
+  margin-bottom: 20px;
+}
+
+img {
+  width: 260px;
+  display: block;
+  margin: 0 auto 20px auto;
+  transition: transform 0.2s ease;
+}
+
+.buttons {
+  position: relative;
+  height: 140px;
+}
+
+a, button {
+  padding: 12px 22px;
+  font-size: 16px;
+  border-radius: 40px;
+  border: none;
+  cursor: pointer;
+  position: absolute;
+  transition: left 0.3s ease, top 0.3s ease, transform 0.3s ease;
+}
+
+.yes {
+  background-color: #ff4d88;
+  color: white;
+  left: calc(50% - 80px);
+  top: 0;
+  text-decoration-line: none;
+}
+
+.no {
+  background-color: white;
+  color: #ff4d88;
+  border: 2px solid #ff4d88;
+  left: calc(50% + 40px);
+  top: 0;
+  width: 100px;
+  height: 44px;
+  box-sizing: border-box;
+}
+
+.locked {
+  background-color: #ccc;
+  color: #666;
+  border: 2px dashed #888;
+  cursor: not-allowed;
+}
+
+@keyframes wobble {
+  0% { transform: translate(0,0) rotate(0deg); }
+  25% { transform: translate(-5px,2px) rotate(-5deg); }
+  50% { transform: translate(5px,-2px) rotate(5deg); }
+  75% { transform: translate(-3px,1px) rotate(-3deg); }
+  100% { transform: translate(0,0) rotate(0deg); }
+}
+
+.wobble { animation: wobble 0.4s; }
+
+@keyframes bounce {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+.bounce { animation: bounce 0.4s; }
+
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: #ffe6e6;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  z-index: 9999;
+}
+
+.loading-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.loading-icon {
+  width: 120px;
+  margin-bottom: 16px;
+}
+
+.loading-text {
+  color: #b3005e;
+  font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="loading-overlay" id="loading">
+  <img src="/image/chibi blush_loading.gif" class="loading-icon">
+  <div class="loading-text">Loading… 💖</div>
+</div>
+
+<div class="container">
+  <h1 id="text">Will you be my Valentine?</h1>
+  <img id="gif" src="/image/chibi-anime-boy.webp">
+
+  <div class="buttons">
+    <a href="love letter .html" class="yes" id="yesBtn">Yes💖</a>
+    <button class="no" id="noBtn">No💔</button>
+  </div>
+</div>
+
+<script>
+const gifs = [
+  "",
+  "/image/chibi-anime-boy (2).webp",
+  "/image/chibi-anime-boy (1).gif",
+  "/image/output-onlinegiftools.gif",
+  "/image/chibi-anime-boy (3).webp"
+  
+];
+
+const texts = [
+  "Will you be my Valentine?",
+  "really? ",
+  "Pleaseee? ",
+  "why are you so cruel?",
+  "Nope. Locked in 🔒"
+];
+
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const gif = document.getElementById("gif");
+const textEl = document.getElementById("text");
+const loading = document.getElementById("loading");
+
+let attempt = 0;
+const maxAttempts = 4;
+let yesScale = 1;
+
+const startLeft = noBtn.style.left;
+const startTop = noBtn.style.top;
+
+function getScreenZone() {
+  const rect = document.querySelector('.buttons').getBoundingClientRect();
+  return {
+    left: -rect.left + 10,
+    right: window.innerWidth - rect.left - noBtn.offsetWidth - 10,
+    top: -rect.top + 10,
+    bottom: window.innerHeight - rect.top - noBtn.offsetHeight - 10
+  };
+}
+
+function clamp(v, min, max) {
+  return Math.max(min, Math.min(v, max));
+}
+
+function moveNo(x, y) {
+  noBtn.style.left = `${x}px`;
+  noBtn.style.top = `${y}px`;
+  noBtn.classList.remove("wobble");
+  void noBtn.offsetWidth;
+  noBtn.classList.add("wobble");
+}
+
+
+noBtn.addEventListener("click", () => {
+  if (attempt >= maxAttempts) return;
+
+  attempt++;
+
+  
+  if (attempt === 0) return;
+
+  
+  gif.src = gifs[attempt];
+  textEl.innerText = texts[attempt];
+
+  gif.classList.remove("bounce");
+  void gif.offsetWidth;
+  gif.classList.add("bounce");
+
+  
+  yesScale += 0.5;
+  yesBtn.style.transform = `scale(${yesScale})`;
+
+  
+  if (attempt < maxAttempts) {
+    const zone = getScreenZone();
+    noBtn.style.transform = `scale(${0.8 + Math.random() * 0.6})`;
+    moveNo(
+      Math.random() * (zone.right - zone.left) + zone.left,
+      Math.random() * (zone.bottom - zone.top) + zone.top
+    );
+  }
+
+
+  if (attempt === maxAttempts) {
+    noBtn.style.transform = "scale(1)";
+    noBtn.style.left = startLeft;
+    noBtn.style.top = startTop;
+    noBtn.classList.add("locked");
+    noBtn.innerText = "No 🔒";
+    noBtn.disabled = true;
+  }
+});
+
+
+yesBtn.addEventListener("click", e => {
+  e.preventDefault();
+  loading.classList.add("active");
+  setTimeout(() => {
+    window.location.href = yesBtn.href;
+  }, 1500);
+});
+</script>
+
+</body>
+</html>

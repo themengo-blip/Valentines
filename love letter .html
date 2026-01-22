@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title> A Lee</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="love letter 2.css">
+
+<style>
+
+.music-control {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 999;
+}
+
+.music-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background-color: #ff4d88;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.music-text {
+  background-color: white;
+  color: #b3005e;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: 0.4s ease;
+  white-space: nowrap;
+}
+
+.music-text.show {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+#paperOverlay .paperButtons button {
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  padding: 0 15px;
+  color: #b3005e;
+  transition: transform 0.2s;
+}
+#paperOverlay .paperButtons button:hover {
+  transform: scale(1.2);
+}
+
+
+.navbar {
+  position: fixed;
+  top: 50%;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 1000;
+  transform: translateY(-50%);
+}
+
+.navbar a {
+  font-family:'Courier New', Courier, monospace;
+  font-size: 24px;
+  text-decoration: none;
+  color: #b3005e;
+  padding: 10px 20px;
+  background: #ffe0e6;
+  border-radius: 15px 0 0 15px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.navbar a:hover {
+  transform: translateX(-10px) scale(1.05);
+  box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+  background: #ffccd8;
+}
+
+
+body {
+  padding-top: 60px; 
+}
+
+@media (max-width: 768px) {
+
+ 
+  body {
+    padding-top: 20px;
+  }
+
+ 
+  .envlope-wrapper {
+    height: auto;
+    padding: 0 10px;
+  }
+
+
+  #envelope {
+    width: 220px;
+    height: 140px;
+    top: 80px;
+  }
+
+ 
+  .letter {
+    width: 90%;
+    height: 85%;
+    top: 5%;
+    font-size: 0.9rem;
+  }
+
+ 
+  .words {
+    left: 5%;
+    width: 90%;
+  }
+  .words.line1,
+  .words.line2,
+  .words.line3,
+  .words.line4 {
+    font-size: 0.9rem;
+  }
+
+ 
+  .hearts {
+    top: 60px;
+  }
+  .heart {
+    right: 5%;
+  }
+  .heart:before,
+  .heart:after {
+    width: 35px;
+    height: 56px;
+  }
+
+  
+  .reset button {
+    font-size: 12px;
+    padding: 8px;
+    min-width: 90px;
+  }
+
+  
+  #paper {
+    width: 90%;
+    padding: 25px;
+  }
+  #paper h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+  #paperContent p {
+    font-size: 1.1rem;
+  }
+
+  
+  .navbar a {
+    font-size: 18px;
+    padding: 8px 12px;
+  }
+
+
+  .music-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+  .music-text {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<div class="navbar">
+  <a href="index.html">Home</a>
+  <a href="flower.html">Flowers</a>
+  <a href="Memories.html">Memories</a>
+</div>
+
+<audio id="bgMusic" loop></audio>
+
+<div class="music-control">
+  <button class="music-btn" id="musicToggle">🔊</button>
+  <div class="music-text" id="musicHint">turn off music?</div>
+</div>
+
+<div class="envlope-wrapper">
+  <div id="envelope" class="close">
+    <div class="front flap"></div>
+    <div class="front pocket"></div>
+
+    <div class="letter">
+      <div class="words line1">Avowal to A. Lee</div>
+      <div class="words line2">Tap to read</div>
+      <div class="words line3">What my heart hath kept</div>
+      <div class="words line4">Within this seal</div>
+    </div>
+
+    <div class="hearts">
+      <div class="heart a1"></div>
+      <div class="heart a2"></div>
+      <div class="heart a3"></div>
+    </div>
+  </div>
+</div>
+
+<div class="reset">
+  <button id="open">Open</button>
+</div>
+
+<div id="paperOverlay">
+  <div id="paper">
+    <div id="exitPaper">✕</div>
+    <h2>Avowal to A. Lee</h2>
+    <div id="paperContent"></div>
+    <div class="paperButtons reset">
+      <button id="back">←</button>
+      <button id="next">→</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+<script>
+const AUDIO_SRC = "/music/Silent Sanctuary - Kundiman (Instrumental).mp3"
+const audio = document.getElementById("bgMusic")
+const btn = document.getElementById("musicToggle")
+const hint = document.getElementById("musicHint")
+
+let isPlaying = false
+let hintShown = false
+
+audio.src = AUDIO_SRC
+
+function showHint() {
+  if (hintShown) return
+  hintShown = true
+  setTimeout(() => {
+    hint.classList.add("show")
+  }, 2000)
+}
+
+function startMusic() {
+  audio.play().then(() => {
+    isPlaying = true
+    btn.textContent = "⏸️"
+    showHint()
+  }).catch(e => {
+    console.log("Autoplay prevented by browser, click the button to play music")
+  })
+}
+
+document.addEventListener("DOMContentLoaded", startMusic)
+
+btn.addEventListener("click", () => {
+  if (isPlaying) {
+    audio.pause()
+    isPlaying = false
+    btn.textContent = "🔊"
+  } else {
+    audio.play()
+    isPlaying = true
+    btn.textContent = "⏸️"
+  }
+})
+
+$(document).ready(function () {
+  var envelope = $("#envelope")
+  var page = 0
+
+  var pages = [
+    [
+      [
+        "Today doth harbor a secret kept with me",
+        "To orate thy name with trembling fidelity;",
+        "The tremor at my throat hath taken flee,",
+        "And all the vitals of writing bleed endlessly"
+      ],
+      [
+        "Her smile, the crescent moon o'er midnight sea",
+        "In solemn hush doth whisper soft to me",
+        "No shade shall veil what beauty hath to be",
+        "For my reverence cleaves to hers — eternal and free"
+      ]
+    ],
+    [
+      [
+        "Behold love's countenance, with look of piety",
+        "In her placid mien, truth usher me to thee",
+        "A mirthful visage charms my heart fruitfully",
+        "This woman of God — so virtuous a soul is she"
+      ],
+      [
+        "Disquieted am I, where her mind doth be",
+        "Pondering why in my dreams I meet her daily",
+        "Perchance my name hath reached her world for me",
+        "Alas, my heart discerns love's lawless decree"
+      ]
+    ],
+    [
+      [
+        "Were I thy age, I'd walk Marigold Lane with thee",
+        "Anon, in all my prayers, I recall you in plea",
+        "Lo, by the seasons our picture lies unseenly",
+        "For aye my yearning bear thy name; Anna Lee"
+      ]
+    ]
+  ]
+
+  function renderPage() {
+    var html = ""
+    pages[page].forEach(function(stanza) {
+      html += "<div class='stanza'>"
+      stanza.forEach(function(line) {
+        html += "<p>" + line + "</p>"
+      })
+      html += "</div>"
+    })
+    $("#paperContent").html(html)
+    $("#back").toggle(page > 0)
+    $("#next").toggle(page < pages.length - 1)
+  }
+
+  function openPaper() {
+    renderPage()
+    $("#paperOverlay").addClass("show")
+  }
+
+  function closePaper() {
+    $("#paperOverlay").removeClass("show")
+    envelope.addClass("close").removeClass("open")
+    page = 0
+  }
+
+  $("#open").click(function () {
+    envelope.addClass("open").removeClass("close")
+    setTimeout(openPaper, 700)
+  })
+
+  $("#exitPaper").click(closePaper)
+
+  $("#next").click(function () {
+    if (page < pages.length - 1) {
+      page++
+      renderPage()
+    }
+  })
+
+  $("#back").click(function () {
+    if (page > 0) {
+      page--
+      renderPage()
+    }
+  })
+})
+</script>
+
+</body>
+</html>
